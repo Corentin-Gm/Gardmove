@@ -83,9 +83,13 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
   e.preventDefault();
   const d = new FormData(e.target);
   const subject = encodeURIComponent('Demande de devis GARDMOVE - ' + d.get('prestation'));
-  const body = encodeURIComponent(`Nom: ${d.get('nom')} | Tel: ${d.get('telephone')} | Email: ${d.get('email')} | Prestation: ${d.get('prestation')} | Trajet: ${d.get('depart')} -> ${d.get('arrivee')} | Date: ${d.get('date')} | Details: ${d.get('message')}`);
+  const files = [...e.target.querySelector('[name="photos"]').files].map(f => f.name).join(', ') || 'Aucune photo sélectionnée';
+  const body = encodeURIComponent(
+    `Nom: ${d.get('nom')} | Tel: ${d.get('telephone')} | Email: ${d.get('email')} | Prestation: ${d.get('prestation')} | Trajet: ${d.get('depart')} -> ${d.get('arrivee')} | Date: ${d.get('date')} | Photos: ${files} | Details: ${d.get('message')}`
+  );
   window.location.href = `mailto:contact@gardmove.fr?subject=${subject}&body=${body}`;
 });
+
 
 </script>
 </body>
